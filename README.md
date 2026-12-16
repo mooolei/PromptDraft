@@ -1,5 +1,7 @@
 # PromptDraft · Prompt 草稿与收藏
 
+**[Folio 5 · 页间](folio/README.md)** 是独立的 Windows x64 版本，提供双栏草稿箱、快速记录和 Markdown 对照阅读。源码与构建方法见 [folio/](folio/)。下文介绍经典版 PromptDraft。
+
 一个轻量、离线的 Windows 草稿工具。先写好 prompt，再复制到 AI 对话；也可以收藏值得保留的回答，阅读和复制 Markdown 排版。
 
 **不需要登录、API Key 或云服务。运行时不联网。** Enter 只是换行，不会发送消息。

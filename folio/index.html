@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页间 · Folio</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="mast"></header>
+<div id="workspace">
+<main id="home" hidden>
+  <div id="library">
+    <header id="intro"></header>
+    <section id="quick">
+      <div class="quickLine">
+        <label id="qhead" for="jot"></label>
+        <textarea id="jot" rows="1" aria-label="随手写" spellcheck="false"></textarea>
+        <button id="expand" data-a="expand"></button>
+      </div>
+      <div class="qfoot" hidden>
+        <span id="qs"></span><span class="sp"></span>
+        <button id="keep" class="primary" data-a="keep"></button>
+      </div>
+    </section>
+
+    <div id="bar"></div>
+    <section id="cards" aria-label="内容"></section>
+  </div>
+</main>
+<main id="desk" hidden>
+  <div id="tools"></div>
+  <div id="sheet">
+    <div id="heading">
+      <input id="name" aria-label="标题" placeholder="添加标题" spellcheck="false">
+      <div id="meta"></div>
+    </div>
+    <div id="panes">
+      <textarea spellcheck="false" id="bodytext" aria-label="正文" placeholder="从这里开始写…"></textarea>
+      <article id="preview" tabindex="0" aria-label="排版预览"></article>
+    </div>
+  </div>
+  <footer id="dock"></footer>
+</main>
+<aside id="rail" aria-label="目录">
+  <section id="pinShelf" hidden></section>
+  <div id="index"></div>
+</aside>
+</div>
+<dialog id="pop"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
