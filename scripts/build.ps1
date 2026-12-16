@@ -12,5 +12,6 @@ $compilerArgs = @('/nologo', '/target:winexe', '/optimize+', "/out:$output\Promp
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 $dependencies = Get-Content -LiteralPath (Join-Path $root 'dependencies.lock.json') -Raw | ConvertFrom-Json
 foreach ($dependency in $dependencies) { Copy-Item -LiteralPath (Join-Path "$root\vendor" $dependency.file) -Destination $output -Force }
-foreach ($name in @('LICENSE', 'THIRD_PARTY_NOTICES.txt', 'README.md', 'CHANGELOG.md')) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $output -Force }
+foreach ($name in @('LICENSE', 'THIRD_PARTY_NOTICES.txt', 'CHANGELOG.md')) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $output -Force }
+Copy-Item -LiteralPath (Join-Path $root 'CLASSIC.md') -Destination (Join-Path $output 'README.md') -Force
 Write-Host "Built $output\PromptDraft.exe"

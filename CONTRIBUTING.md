@@ -2,7 +2,11 @@
 
 欢迎报告问题和提交改进。请保持这个工具轻量、离线、容易使用。
 
-## 开发
+## Folio 5
+
+新版的程序、界面和测试都在 [folio/](folio/)。从仓库根目录运行 `.\folio\build.ps1`，再按 [Folio 测试说明](folio/README.md#回归测试) 运行摘要、界面与导航测试。截图和测试请使用虚构内容。
+
+## PromptDraft 经典版
 
 1. 在 Windows 上克隆仓库，执行 `scripts/build.ps1`。
 2. 修改 `src/`，使用 `scripts/test.ps1` 验证核心行为。
@@ -21,7 +25,7 @@
 
 源代码沿用 .NET Framework 编译器支持的 C# 语法。依赖版本和校验值固定在 `dependencies.lock.json`，更新依赖时请同步第三方许可。
 
-## 发布版本（维护者）
+## 发布经典版（维护者）
 
 同步更新 `src/PromptDraft.cs` 中的程序集版本、`CHANGELOG.md`、README 下载文件名和 `.github/release-notes.md`，最后修改 `.github/release-version.txt`。该版本文件的修改进入 `main` 后，会触发 Windows 构建、核心测试、打包和 GitHub Release 发布；也可以在 Actions 中手动运行 `Publish Windows release`。
 
