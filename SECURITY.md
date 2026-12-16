@@ -6,4 +6,4 @@ The Markdown preview disables raw HTML, does not load remote images, and blocks 
 
 Please do not attach real prompts, account credentials or personal data to a public issue. For vulnerabilities involving data exposure, use the repository's private vulnerability reporting feature if enabled, or contact a maintainer privately before publishing details.
 
-Classic release binaries are unsigned. Build scripts verify locked dependency hashes. Classic releases include a SHA-256 checksum file.
+Windows releases are unsigned. Build scripts verify dependency hashes. Each published installer or portable ZIP has a separate SHA-256 checksum file.

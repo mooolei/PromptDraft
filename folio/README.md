@@ -2,7 +2,7 @@
 
 面向 Windows x64 的本地草稿箱。顶部切换草稿、AI 收藏、置顶和最近复制，右栏能直接打开常用内容。编辑时，右栏保留条目的顺序和滚动位置，正文上方显示当前标题。
 
-打开 `Folio5.exe` 即可开始写作。[查看界面预览和经典版迁移方法](https://github.com/mooolei/PromptDraft#readme)。
+[下载 Folio 5.0.0](https://github.com/mooolei/PromptDraft/releases/tag/v5.0.0)，选择 Windows x64 安装程序或便携 ZIP。安装后从开始菜单打开 Folio 5，使用便携版时请完整解压后双击 `Folio5.exe`。[查看界面预览和经典版迁移方法](https://github.com/mooolei/PromptDraft#readme)。
 
 ## 从源码运行
 
@@ -26,7 +26,7 @@
 
 ## 数据与备份
 
-首次启动默认使用空库。草稿、收藏和偏好保存在程序旁边的 `data/drafts.json`，采用明文存储。`drafts.json.bak` 保存前一次写入的内容，`window.json` 记录窗口位置，`runtime-5/` 用作 WebView2 缓存。备份前请关闭程序并复制整个 `data/`。提交代码或分享构建产物时请排除个人数据和运行缓存。
+首次启动默认使用空库。安装版默认保存在 `%LOCALAPPDATA%\Programs\Folio 5\data`，卸载后仍保留数据。草稿、收藏和偏好保存在程序旁边的 `data/drafts.json`，采用明文存储。`drafts.json.bak` 保存前一次写入的内容，`window.json` 记录窗口位置，`runtime-5/` 用作 WebView2 缓存。备份前请关闭程序并复制整个 `data/`。提交代码或分享构建产物时请排除个人数据和运行缓存。
 
 ## 回归测试
 

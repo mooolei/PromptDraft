@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#开始使用">开始使用</a>　·　<a href="#写作与收藏">写作与收藏</a>　·　<a href="#数据与迁移">数据与迁移</a>　·　<a href="CLASSIC.md">PromptDraft 经典版</a>
+  <a href="https://github.com/mooolei/PromptDraft/releases/download/v5.0.0/Folio-v5.0.0-windows-x64-setup.exe"><strong>下载 Windows 安装版</strong></a>　·　<a href="https://github.com/mooolei/PromptDraft/releases/download/v5.0.0/Folio-v5.0.0-windows-x64.zip">便携版 ZIP</a>　·　<a href="#写作与收藏">使用指南</a>　·　<a href="#数据与迁移">数据迁移</a>
 </p>
 
 <picture>
@@ -21,12 +21,19 @@ Folio 是 PromptDraft 的新版。你可以把一段常用提示词留作底稿�
 
 ## 开始使用
 
-| 版本 | 获取方式 | 启动程序 |
+| Folio 5.0.0 | 下载 | 使用方法 |
 | --- | --- | --- |
-| **Folio 5 · 页间** | [下载源码 ZIP](https://github.com/mooolei/PromptDraft/archive/refs/heads/main.zip)，按下方步骤构建 | `Folio5.exe` |
-| **PromptDraft 1.3.0 经典版** | [下载 Windows 便携包](https://github.com/mooolei/PromptDraft/releases/download/v1.3.0/PromptDraft-v1.3.0-windows.zip) · [校验值与版本说明](https://github.com/mooolei/PromptDraft/releases/tag/v1.3.0) | 解压后打开 `PromptDraft.exe` |
+| **安装版** | [Windows x64 · EXE](https://github.com/mooolei/PromptDraft/releases/download/v5.0.0/Folio-v5.0.0-windows-x64-setup.exe) | 双击安装程序，之后从开始菜单打开 Folio 5 |
+| **便携版** | [Windows x64 · ZIP](https://github.com/mooolei/PromptDraft/releases/download/v5.0.0/Folio-v5.0.0-windows-x64.zip) | 完整解压到可写文件夹，双击 `Folio5.exe` |
 
-**运行 Folio 5** 需要 Windows 10 / 11 x64、.NET Framework 4.8 和 WebView2 运行时。解压源码，在包含 `folio` 和 `scripts` 的目录打开 PowerShell，运行以下两条命令。
+两个版本功能相同，选择一个即可。需要 Windows 10 / 11 x64、.NET Framework 4.8 和 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。程序未签名。[发布说明与 SHA-256 校验值](https://github.com/mooolei/PromptDraft/releases/tag/v5.0.0)
+
+如果想继续使用经典版，可以[下载 PromptDraft 1.3.0](https://github.com/mooolei/PromptDraft/releases/download/v1.3.0/PromptDraft-v1.3.0-windows.zip) 或阅读[经典版指南](CLASSIC.md)。
+
+<details>
+<summary><strong>从源码构建 Folio 5</strong></summary>
+
+[下载源码](https://github.com/mooolei/PromptDraft/archive/refs/heads/main.zip) 并解压，在包含 `folio` 和 `scripts` 的目录打开 PowerShell，运行以下两条命令。
 
 ```powershell
 .\folio\build.ps1
@@ -34,6 +41,8 @@ Folio 是 PromptDraft 的新版。你可以把一段常用提示词留作底稿�
 ```
 
 首次构建会从 NuGet 下载并校验依赖，无需安装 Visual Studio。之后直接打开 `.build\folio\Folio5.exe` 即可。移动应用时请保留整个 `.build\folio\` 文件夹。
+
+</details>
 
 ## 写作与收藏
 
@@ -65,7 +74,9 @@ Folio 是 PromptDraft 的新版。你可以把一段常用提示词留作底稿�
 
 ## 数据与迁移
 
-草稿和收藏以**明文**保存在程序旁的 `data/drafts.json`。关闭应用后，复制整个 `data/` 文件夹即可备份。`drafts.json.bak` 只保留上一次保存前的内容。分享程序时请排除 `data/` 和 `runtime-5/`。
+安装版默认把数据放在 `%LOCALAPPDATA%\Programs\Folio 5\data`，卸载会保留这个目录。便携版使用 `Folio5.exe` 旁的 `data` 文件夹。两份程序分别保存，互不同步。
+
+草稿和收藏以**明文**保存在 `drafts.json`。关闭应用后，复制整个 `data/` 文件夹即可备份。`drafts.json.bak` 只保留上一次保存前的内容。分享程序时请排除 `data/` 和 `runtime-5/`。
 
 <details>
 <summary><strong>从 PromptDraft 1.3.0 复制到全新的 Folio 5</strong></summary>
