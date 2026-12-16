@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.0.0 · Folio
+
+- Add a standalone Windows x64 app with a local draft library, Markdown collections, search, pinned entries, categories and light and dark themes.
+- Keep the selected entry, editor title and body in sync without reordering or scrolling the index when switching drafts.
+- Distribute a per-user Windows installer and portable ZIP with separate SHA-256 checksums. Both start with an empty library. The classic release remains available.
+
 ## 1.3.0
 
 - Fix stale border fragments around title, source and search inputs during window resizing; center single-line editors inside their frames.

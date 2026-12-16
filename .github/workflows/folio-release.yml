@@ -1,0 +1,84 @@
+name: Publish Folio for Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/folio-version.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: folio-release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'mooolei/PromptDraft' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test excerpts
+        run: node --test folio/tests/excerpts.test.cjs
+      - name: Compile Folio and package both distributions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path -LiteralPath $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+          ./folio/package.ps1 -Iscc $iscc
+      - name: Check clean install, portable files, reinstall and uninstall
+        shell: pwsh
+        run: ./folio/tests/installer.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: folio-distributions
+          path: dist/Folio-*
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: folio-distributions
+          path: dist
+      - name: Verify assets and publish a new release
+        shell: bash
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version="$(tr -d '\r\n' < ../.github/folio-version.txt)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          base="Folio-$tag-windows-x64"
+          for asset in "$base-setup.exe" "$base.zip"; do
+            test -s "$asset"
+            expected=$(awk '{print $1}' "$asset.sha256")
+            test "$(sha256sum "$asset" | cut -d' ' -f1)" = "$expected"
+          done
+          if gh release view "$tag" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Release or tag $tag already exists. Nothing was replaced."
+            exit 1
+          fi
+          gh release create "$tag" "$base-setup.exe" "$base.zip" "$base-setup.exe.sha256" "$base.zip.sha256" \
+            --target "$GITHUB_SHA" --title "Folio 5 · 页间 $tag" \
+            --notes-file ../.github/folio-notes.md --draft
+          gh release edit "$tag" --draft=false --latest

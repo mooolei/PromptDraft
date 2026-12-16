@@ -25,6 +25,12 @@
 
 源代码沿用 .NET Framework 编译器支持的 C# 语法。依赖版本和校验值固定在 `dependencies.lock.json`，更新依赖时请同步第三方许可。
 
+## 发布 Folio（维护者）
+
+在 `folio/PromptDraft.cs` 更新程序集及文件版本，核对 `CHANGELOG.md` 和 `.github/folio-notes.md` 中的版本与下载链接。运行 `./folio/package.ps1` 生成便携包，指定 `-Iscc` 和 Inno Setup 6 编译器路径可同时生成安装程序。
+
+更新 `.github/folio-version.txt` 并推送到 `main` 会触发正式发布。工作流对比安装版与便携版的文件，验证重装和卸载保留数据，核对两个文件的校验值，再发布 GitHub Release。已存在的版本和标签不会被覆盖。发布后请核对首页下载链接。
+
 ## 发布经典版（维护者）
 
 同步更新 `src/PromptDraft.cs` 中的程序集版本、`CHANGELOG.md`、README 下载文件名和 `.github/release-notes.md`，最后修改 `.github/release-version.txt`。该版本文件的修改进入 `main` 后，会触发 Windows 构建、核心测试、打包和 GitHub Release 发布；也可以在 Actions 中手动运行 `Publish Windows release`。
